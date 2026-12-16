@@ -16,16 +16,16 @@
            <script src="../../../../js/jquery.js"></script> 
            <script src="../../../../js/main.js"></script> 
            </head>
-<h1>大板标定工具</h1>
+<h1>Công cụ hiệu chuẩn tấm lớn</h1>
 
-<h2>1. 功能概述</h2>
+<h2>1. Tổng quan chức năng</h2>
 
-<p>在多穴位取料的场景中，现场暂时没有一个标准的取料标定流程，最常见的是按照单穴位的方式进行关联标定，然后再对每个穴位进行单独的补偿。本工具能够将模组坐标系和机械手坐标系关联起来，实现较高精度的多穴位取料。</p>
+<p>Trong kịch bản lấy liệu nhiều ô, hiện tại tại hiện trường chưa có một quy trình hiệu chuẩn lấy liệu tiêu chuẩn; cách phổ biến nhất là thực hiện hiệu chuẩn liên kết theo phương thức một ô, sau đó bù trừ riêng cho từng ô. Công cụ này có thể liên kết hệ tọa độ module với hệ tọa độ robot, từ đó thực hiện lấy liệu nhiều ô với độ chính xác cao hơn.</p>
 
-<h2>2. 应用场景</h2>
+<h2>2. Kịch bản ứng dụng</h2>
 
 <ul>
-<li><h4>单相机单穴位大视野单机构</h4>
+<li><h4>Một camera, một ô, trường nhìn lớn, một cơ cấu</h4>
 
 <p><img src="media/GcLargePlateCalibTool_2_1.png" alt="GcLargePlateCalibTool_2_1" /></p></li>
 </ul>
@@ -34,243 +34,242 @@
 <p>​</p>
 
 <ul>
-<li><h4>双相机单穴位大视野单机构</h4></li>
+<li><h4>Hai camera, một ô, trường nhìn lớn, một cơ cấu</h4></li>
 </ul>
 
 
 <p><img src="media/GcLargePlateCalibTool_2_2.png" alt="GcLargePlateCalibTool_2_2" /></p>
 
 <ul>
-<li><h4>单相机多穴位小视野单机构</h4>
+<li><h4>Một camera, nhiều ô, trường nhìn nhỏ, một cơ cấu</h4>
 
 <p><img src="media/GcLargePlateCalibTool_2_3.png" alt="GcLargePlateCalibTool_2_3" /></p></li>
-<li><h4>双相机多穴位小视野单机构</h4>
+<li><h4>Hai camera, nhiều ô, trường nhìn nhỏ, một cơ cấu</h4>
 
 <p><img src="media/GcLargePlateCalibTool_2_4.png" alt="GcLargePlateCalibTool_2_4" /></p></li>
-<li><h4>单相机多穴位小视野双机构</h4>
+<li><h4>Một camera, nhiều ô, trường nhìn nhỏ, hai cơ cấu</h4>
 
 <p><img src="media/GcLargePlateCalibTool_2_5.png" alt="GcLargePlateCalibTool_2_5" /></p></li>
-<li><h4>双相机多穴位小视野双机构</h4>
+<li><h4>Hai camera, nhiều ô, trường nhìn nhỏ, hai cơ cấu</h4>
 
 <p><img src="media/GcLargePlateCalibTool_2_6.png" alt="GcLargePlateCalibTool_2_6" /></p></li>
 </ul>
 
 
-<h2>3. 原理说明</h2>
+<h2>3. Mô tả nguyên lý</h2>
 
-<p>大板标定主要用于计算模组坐标系和机械手坐标系之间的转换关系，我们知道，要计算同一平面内的两个坐标系之间的转换关系，只要要找到这两个坐标系上共有的3个以上点，利用这些点在两个坐标系之间坐标值来计算两个坐标系之间的转换关系。而大板标定就是在帮助视觉系统找到这样的点及其分别在两个坐标系下的坐标值。</p>
+<p>Hiệu chuẩn tấm lớn chủ yếu dùng để tính toán quan hệ chuyển đổi giữa hệ tọa độ module và hệ tọa độ robot. Như đã biết, để tính quan hệ chuyển đổi giữa hai hệ tọa độ trong cùng một mặt phẳng, chỉ cần tìm từ 3 điểm chung trở lên trên hai hệ tọa độ này, sau đó dùng giá trị tọa độ của các điểm đó trong hai hệ tọa độ để tính quan hệ chuyển đổi giữa chúng. Hiệu chuẩn tấm lớn chính là giúp hệ thống thị giác tìm được những điểm như vậy cùng giá trị tọa độ tương ứng của chúng trong từng hệ tọa độ.</p>
 
-<p>  机构坐标值说明：机构坐标系均为相对值，以模组坐标系来说，只要模组上有一个定点P0，当X轴和Y轴电机在移动时，P0的移动量始终和电机的移动量相同，那我们就可以说模组坐标系读到的值表示P0的位置。基于此，我们做如下假设。</p>
+<p>  Giải thích giá trị tọa độ cơ cấu: Hệ tọa độ cơ cấu đều là giá trị tương đối. Lấy hệ tọa độ module làm ví dụ, chỉ cần trên module có một điểm cố định P0, khi động cơ trục X và trục Y di chuyển, lượng di chuyển của P0 luôn bằng lượng di chuyển của động cơ, thì có thể nói giá trị đọc được từ hệ tọa độ module biểu thị vị trí của P0. Dựa trên điều này, ta đưa ra các giả thiết sau.</p>
 
-<p>1）模组坐标系坐标值始终表示CCD1视野中心的位置，即模组坐标系坐标值为（100，100）时，视野中心坐标为（100，100）；</p>
+<p>1) Giá trị tọa độ của hệ tọa độ module luôn biểu thị vị trí tâm trường nhìn của CCD1, tức là khi giá trị tọa độ của hệ tọa độ module là (100, 100) thì tọa độ tâm trường nhìn là (100, 100);</p>
 
-<p>2）机械手坐标系坐标值始终表示末端执行机构（如夹爪的旋转中心）的位置，即机械手坐标系坐标值为（100，100）时，末端旋转中心的坐标值为（100，100）；</p>
+<p>2) Giá trị tọa độ của hệ tọa độ robot luôn biểu thị vị trí của cơ cấu chấp hành đầu cuối (như tâm xoay của tay kẹp), tức là khi giá trị tọa độ của hệ tọa độ robot là (100, 100) thì giá trị tọa độ của tâm xoay đầu cuối là (100, 100);</p>
 
-<p>3）以上假设贯穿于整个标定、对位（取料）过程，即模组坐标系坐标值始终表示相机视野中心位置，机械手坐标系坐标值始终表示末端旋转中心位置。</p>
+<p>3) Các giả thiết trên được áp dụng xuyên suốt toàn bộ quá trình hiệu chuẩn và căn chỉnh (lấy liệu), tức là giá trị tọa độ của hệ tọa độ module luôn biểu thị vị trí tâm trường nhìn của camera, còn giá trị tọa độ của hệ tọa độ robot luôn biểu thị vị trí tâm xoay đầu cuối.</p>
 
-<p>以双相机多穴位小视野双机构场景为例，大板标定流程如下：</p>
+<p>Lấy kịch bản hai camera, nhiều ô, trường nhìn nhỏ, hai cơ cấu làm ví dụ, quy trình hiệu chuẩn tấm lớn như sau:</p>
 
 <p><img src="media/GcLargePlateCalibTool_3_1.png" alt="GcLargePlateCalibTool_3_1" /></p>
 
 <ol>
-<li><p>完成独立标定后，得到相机坐标系和平台坐标系之间的转换关系M2，利用M2我们可以将CCD2图像中任意一点转换到平台坐标系（原点在末端执行机构的旋转中心，方向向右向下）。</p></li>
-<li><p>完成平移标定后，得到相机坐标系和平台坐标系之间的转换关系M1，利用M1我们可以将CCD1图像中任意一点转换到平台坐标系（原点在CCD1视野中心，方向向右向下）。</p></li>
-<li><p>CCD2定位靶标上的Mark点P0，利用标定结果M2得到P0的平台坐标（x2, y2）。</p></li>
-<li><p>得到此时机械手的放料坐标（X2, Y2），根据前面的坐标系假设，此时P0在机械手坐标系下的坐标值为（X2 +x2, Y2 + y2）。</p></li>
-<li><p>待CCD2移动走，CCD1移动到穴位1拍照位，同样定位靶标上的Mark点，利用标定结果M1得到其平台坐标（x1,y1）。同时读取模组的坐标值（X1,Y1），根据前面的坐标系假设，此时P0在模组坐标系下的坐标值为（X1 +x1, Y1 + y1）。</p>
+<li><p>Sau khi hoàn tất hiệu chuẩn độc lập, thu được quan hệ chuyển đổi M2 giữa hệ tọa độ camera và hệ tọa độ nền tảng; dùng M2 có thể chuyển đổi bất kỳ điểm nào trong ảnh CCD2 sang hệ tọa độ nền tảng (gốc tọa độ tại tâm xoay của cơ cấu chấp hành đầu cuối, chiều trục hướng sang phải và hướng xuống dưới).</p></li>
+<li><p>Sau khi hoàn tất hiệu chuẩn tịnh tiến, thu được quan hệ chuyển đổi M1 giữa hệ tọa độ camera và hệ tọa độ nền tảng; dùng M1 có thể chuyển đổi bất kỳ điểm nào trong ảnh CCD1 sang hệ tọa độ nền tảng (gốc tọa độ tại tâm trường nhìn của CCD1, chiều trục hướng sang phải và hướng xuống dưới).</p></li>
+<li><p>CCD2 định vị điểm Mark P0 trên tấm chuẩn, dùng kết quả hiệu chuẩn M2 để thu được tọa độ nền tảng (x2, y2) của P0.</p></li>
+<li><p>Lấy tọa độ đặt liệu (X2, Y2) của robot tại thời điểm này; theo giả thiết hệ tọa độ ở trên, giá trị tọa độ của P0 trong hệ tọa độ robot lúc này là (X2 +x2, Y2 + y2).</p></li>
+<li><p>Sau khi CCD2 di chuyển đi, CCD1 di chuyển đến vị trí chụp ảnh của ô 1, cũng định vị điểm Mark trên tấm chuẩn và dùng kết quả hiệu chuẩn M1 để thu được tọa độ nền tảng (x1,y1) của điểm này. Đồng thời đọc giá trị tọa độ của module (X1,Y1); theo giả thiết hệ tọa độ ở trên, giá trị tọa độ của P0 trong hệ tọa độ module lúc này là (X1 +x1, Y1 + y1).</p>
 
-<p>由上述动作流程，我们得到了一组两个坐标系之间的对应值：</p></li>
+<p>Từ quy trình thao tác trên, ta thu được một bộ giá trị tương ứng giữa hai hệ tọa độ:</p></li>
 </ol>
 
 
 <p><img src="media/GcLargePlateCalibTool_3_2.png" alt="GcLargePlateCalibTool_3_2" /></p>
 
-<p>令机械手反复执行上述动作，分别将靶标放到我们设置好的9个穴位内，然后就能得到9组这样的对应坐标。能够计算模组坐标系和机械手坐标系之间的转换关系T。</p>
+<p>Cho robot lặp lại các thao tác trên, lần lượt đặt tấm chuẩn vào 9 ô đã được thiết lập sẵn, khi đó sẽ thu được 9 bộ tọa độ tương ứng như vậy. Từ đó có thể tính được quan hệ chuyển đổi T giữa hệ tọa độ module và hệ tọa độ robot.</p>
 
-<h2>4. 使用向导</h2>
+<h2>4. Hướng dẫn sử dụng</h2>
 
 <ul>
-<li><h4>添加工具，链接相关参数</h4></li>
+<li><h4>Thêm công cụ, liên kết các tham số liên quan</h4></li>
 </ul>
 
 
 <p><img src="media/GcLargePlateCalibTool_4_1.png" alt="GcLargePlateCalibTool_4_1" /></p>
 
-<p>目标相机标定结果需要连接相机平移标定的结果，例如在取料场景中，链接的是拍料盘的相机对应的标定结果。辅助相机标定结果一般链接可完成12步独立标定的标定结果。目标相机关联Mark点集和辅助相机关联Mark点集是取放过程中收集的图像Mark点；目标相机关联拍照机构位置和辅助相机关联贴合机构位置是在取放过程中记录的机械坐标。</p>
+<p>Kết quả hiệu chuẩn camera mục tiêu cần liên kết với kết quả hiệu chuẩn tịnh tiến của camera; ví dụ, trong kịch bản lấy liệu, cần liên kết kết quả hiệu chuẩn tương ứng với camera chụp khay liệu. Kết quả hiệu chuẩn camera phụ trợ thường liên kết với kết quả hiệu chuẩn có thể thực hiện hiệu chuẩn độc lập 12 bước. Tập điểm Mark liên kết camera mục tiêu và tập điểm Mark liên kết camera phụ trợ là các điểm Mark trên ảnh được thu thập trong quá trình lấy – đặt; vị trí cơ cấu chụp ảnh liên kết camera mục tiêu và vị trí cơ cấu dán liên kết camera phụ trợ là các tọa độ cơ khí được ghi lại trong quá trình lấy – đặt.</p>
 
 <p><img src="media/GcLargePlateCalibTool_4_3.png" alt="GcLargePlateCalibTool_4_3" /></p>
 
 <ul>
-<li><h4>设置工具属性参数</h4></li>
+<li><h4>Thiết lập tham số thuộc tính của công cụ</h4></li>
 </ul>
 
 
 <p><img src="media/GcLargePlateCalibTool_4_2.png" alt="GcLargePlateCalibTool_4_2" /></p>
 
-<p><strong><span id="jump5">标定模式</span></strong></p>
+<p><strong><span id="jump5">Chế độ hiệu chuẩn</span></strong></p>
 
-<p> 共包含2种模式：普通模式和靶标模式。普通模式需要机构取放过程中记录目标相机和辅助相机Mark点，然后链接到工具执行计算。靶标模式是在机构取放过程中内部记录坐标，在执行到最后一步时进行计算，此过程可参考运动标定工具。</p>
+<p> Gồm 2 chế độ: chế độ thông thường và chế độ tấm chuẩn. Chế độ thông thường yêu cầu ghi lại điểm Mark của camera mục tiêu và camera phụ trợ trong quá trình cơ cấu lấy – đặt, sau đó liên kết vào công cụ để thực hiện tính toán. Chế độ tấm chuẩn ghi lại tọa độ ở bên trong công cụ trong quá trình cơ cấu lấy – đặt và thực hiện tính toán khi chạy đến bước cuối cùng; quá trình này có thể tham khảo công cụ hiệu chuẩn chuyển động.</p>
 
-<p><strong><span id="jump5">多次取放靶标</span></strong></p>
+<p><strong><span id="jump5">Lấy – đặt tấm chuẩn nhiều lần</span></strong></p>
 
-<p>标定模式为靶标模式时显示该参数，多点取放，要求目标图像点数组、对象图像点数组、拍照位数组、取料位数组、取料位索引数组大小相等；单点取放，要求目标图像点数组、对象图像点数组大小相等，而拍照位数组、取料位数组、取料位索引数组大小为1即可。</p>
+<p>Tham số này hiển thị khi chế độ hiệu chuẩn là chế độ tấm chuẩn. Với lấy – đặt nhiều điểm, yêu cầu mảng điểm ảnh mục tiêu, mảng điểm ảnh đối tượng, mảng vị trí chụp ảnh, mảng vị trí lấy liệu và mảng chỉ số vị trí lấy liệu có kích thước bằng nhau; với lấy – đặt một điểm, yêu cầu mảng điểm ảnh mục tiêu và mảng điểm ảnh đối tượng có kích thước bằng nhau, còn mảng vị trí chụp ảnh, mảng vị trí lấy liệu và mảng chỉ số vị trí lấy liệu chỉ cần có kích thước bằng 1.</p>
 
-<p><strong>穴位数量</strong></p>
+<p><strong>Số lượng ô</strong></p>
 
-<p>范围为[4,20]</p>
+<p>Phạm vi là [4,20]</p>
 
-<h2>5. 常见问题</h2>
+<h2>5. Câu hỏi thường gặp</h2>
 
 <table>
 <thead>
 <tr>
-<th> 现象描述     </th>
-<th> 解决方法                                                     </th>
+<th> Mô tả hiện tượng     </th>
+<th> Phương pháp xử lý                                                     </th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td> 标定结果异常 </td>
-<td> 进入属性界面，利用上一步/下一步按钮，查看每一步标定结果是否存在Mark定位异常，当存在定位异常时，用户可以针对当前位置进行专门的调整 </td>
+<td> Kết quả hiệu chuẩn bất thường </td>
+<td> Vào giao diện thuộc tính, dùng nút Bước trước/Bước sau để kiểm tra kết quả hiệu chuẩn của từng bước xem có lỗi định vị Mark hay không; khi có lỗi định vị, người dùng có thể điều chỉnh riêng cho vị trí hiện tại </td>
 </tr>
 </tbody>
 </table>
 
 
-<h2>6. 参数说明</h2>
+<h2>6. Mô tả tham số</h2>
 
-<h4>输入参数（参数链）</h4>
+<h4>Tham số đầu vào (liên kết tham số)</h4>
 
 <table>
 <thead>
 <tr>
-<th> 参数名称                 </th>
-<th> 参数说明                                                  </th>
+<th> Tên tham số                 </th>
+<th> Mô tả tham số                                                  </th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td> 输入图像                 </td>
-<td> 靶标模式下每一步采集的图像                                </td>
+<td> Ảnh đầu vào                 </td>
+<td> Ảnh thu thập ở mỗi bước trong chế độ tấm chuẩn                                </td>
 </tr>
 <tr>
-<td> 当前穴位索引             </td>
-<td> 当前穴位索引                                              </td>
+<td> Chỉ số ô hiện tại             </td>
+<td> Chỉ số ô hiện tại                                              </td>
 </tr>
 <tr>
-<td> 目标相机标定结果         </td>
-<td> 用于采集目标图像的CCD标定结果，对应前文的CCD2平移标定结果 </td>
+<td> Kết quả hiệu chuẩn camera mục tiêu         </td>
+<td> Kết quả hiệu chuẩn của CCD dùng để thu thập ảnh mục tiêu, tương ứng với kết quả hiệu chuẩn tịnh tiến CCD2 ở phần trước </td>
 </tr>
 <tr>
-<td> 辅助相机标定结果         </td>
-<td> 用于采集对象图像的CCD标定结果，对应前文的CCD1独立标定结果 </td>
+<td> Kết quả hiệu chuẩn camera phụ trợ         </td>
+<td> Kết quả hiệu chuẩn của CCD dùng để thu thập ảnh đối tượng, tương ứng với kết quả hiệu chuẩn độc lập CCD1 ở phần trước </td>
 </tr>
 <tr>
-<td> 目标相机关联Mark点集     </td>
-<td> 收集取放过程中目标相机定位的Mark图像坐标                  </td>
+<td> Tập điểm Mark liên kết camera mục tiêu     </td>
+<td> Thu thập tọa độ ảnh của điểm Mark do camera mục tiêu định vị trong quá trình lấy – đặt                  </td>
 </tr>
 <tr>
-<td> 辅助相机关联Mark点集     </td>
-<td> 收集取放过程中对象相机定位的Mark图像坐标                  </td>
+<td> Tập điểm Mark liên kết camera phụ trợ     </td>
+<td> Thu thập tọa độ ảnh của điểm Mark do camera đối tượng định vị trong quá trình lấy – đặt                  </td>
 </tr>
 <tr>
-<td> 目标相机关联拍照机构位置 </td>
-<td> 收集取放过程中目标相机的拍照位置                          </td>
+<td> Vị trí cơ cấu chụp ảnh liên kết camera mục tiêu </td>
+<td> Thu thập vị trí chụp ảnh của camera mục tiêu trong quá trình lấy – đặt                          </td>
 </tr>
 <tr>
-<td> 辅助相机关联贴合机构位置 </td>
-<td> 收集取放过程中执行机构的取料/放料位置                     </td>
+<td> Vị trí cơ cấu dán liên kết camera phụ trợ </td>
+<td> Thu thập vị trí lấy liệu/đặt liệu của cơ cấu chấp hành trong quá trình lấy – đặt                     </td>
 </tr>
 <tr>
-<td> 关联时穴位索引           </td>
-<td> 关联时穴位索引                                            </td>
+<td> Chỉ số ô khi liên kết           </td>
+<td> Chỉ số ô khi liên kết                                            </td>
 </tr>
 </tbody>
 </table>
 
 
-<h4>输入参数（属性栏）</h4>
+<h4>Tham số đầu vào (thanh thuộc tính)</h4>
 
 <table>
 <thead>
 <tr>
-<th> 参数名称     </th>
-<th> 参数说明                                                     </th>
+<th> Tên tham số     </th>
+<th> Mô tả tham số                                                     </th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td> 标定模式     </td>
-<td> 普通模式和靶标模式，具体参见上一章节                         </td>
+<td> Chế độ hiệu chuẩn     </td>
+<td> Chế độ thông thường và chế độ tấm chuẩn, chi tiết xem chương trước                         </td>
 </tr>
 <tr>
-<td> 多次取放靶标 </td>
-<td> 此参数仅针对靶标模式，当用户选择否时，上述普通模式下的取放过程只需要进行一次。 </td>
+<td> Lấy – đặt tấm chuẩn nhiều lần </td>
+<td> Tham số này chỉ áp dụng cho chế độ tấm chuẩn; khi người dùng chọn Không, quá trình lấy – đặt trong chế độ thông thường nêu trên chỉ cần thực hiện một lần. </td>
 </tr>
 <tr>
-<td> 穴位数量     </td>
-<td> 此参数仅针对靶标模式，范围为[4, 1000]。即当使用靶标模式时，需要设置相机目标相机的穴位数量，以便大板标定工具在收集的数据满足要求时进行结果计算。 </td>
+<td> Số lượng ô     </td>
+<td> Tham số này chỉ áp dụng cho chế độ tấm chuẩn, phạm vi là [4, 1000]. Tức là khi sử dụng chế độ tấm chuẩn, cần thiết lập số lượng ô của camera mục tiêu để công cụ hiệu chuẩn tấm lớn thực hiện tính toán kết quả khi dữ liệu thu thập đáp ứng yêu cầu. </td>
 </tr>
 </tbody>
 </table>
 
 
-<h4>输出参数（监视窗口）</h4>
+<h4>Tham số đầu ra (cửa sổ giám sát)</h4>
 
 <table>
 <thead>
 <tr>
-<th> 参数名称     </th>
-<th> 参数说明                         </th>
+<th> Tên tham số     </th>
+<th> Mô tả tham số                         </th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td> 输入图像     </td>
-<td> 相机采集或图像文件加载的灰度图像 </td>
+<td> Ảnh đầu vào     </td>
+<td> Ảnh xám do camera thu thập hoặc tải từ tệp ảnh </td>
 </tr>
 <tr>
-<td> 大板标定结果 </td>
-<td> 机械手与模组的转换关系           </td>
+<td> Kết quả hiệu chuẩn tấm lớn </td>
+<td> Quan hệ chuyển đổi giữa robot và module           </td>
 </tr>
 <tr>
-<td> 靶标标定结果 </td>
-<td> 目标相机和全局靶标的转换关系     </td>
+<td> Kết quả hiệu chuẩn tấm chuẩn </td>
+<td> Quan hệ chuyển đổi giữa camera mục tiêu và tấm chuẩn toàn cục     </td>
 </tr>
 <tr>
-<td> 执行结果     </td>
-<td> 工具的执行结果                   </td>
+<td> Kết quả thực thi     </td>
+<td> Kết quả thực thi của công cụ                   </td>
 </tr>
 <tr>
-<td> 执行时间     </td>
-<td> 工具的执行时间                   </td>
+<td> Thời gian thực thi     </td>
+<td> Thời gian thực thi của công cụ                   </td>
 </tr>
 </tbody>
 </table>
 
 
-<h4>输出参数（参数链）</h4>
+<h4>Tham số đầu ra (liên kết tham số)</h4>
 
 <table>
 <thead>
 <tr>
-<th> 参数名称     </th>
-<th> 参数说明                                                     </th>
+<th> Tên tham số     </th>
+<th> Mô tả tham số                                                     </th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td> 大板标定结果 </td>
-<td> 计算坐标A和坐标系B之间的转换关系，可以和“大板计算工具”配合使用。 </td>
+<td> Kết quả hiệu chuẩn tấm lớn </td>
+<td> Tính toán quan hệ chuyển đổi giữa tọa độ A và hệ tọa độ B, có thể dùng kết hợp với “Công cụ tính toán tấm lớn”. </td>
 </tr>
 <tr>
-<td> 靶标标定结果 </td>
-<td> 目标相机和全局靶标的转换关系                                 </td>
+<td> Kết quả hiệu chuẩn tấm chuẩn </td>
+<td> Quan hệ chuyển đổi giữa camera mục tiêu và tấm chuẩn toàn cục                                 </td>
 </tr>
 </tbody>
 </table>
 
 
-<h2>7. 示例工程</h2>
-
+<h2>7. Dự án mẫu</h2>
 <p>参见“\Samples\大板标定工具.gvp” 。</p>
