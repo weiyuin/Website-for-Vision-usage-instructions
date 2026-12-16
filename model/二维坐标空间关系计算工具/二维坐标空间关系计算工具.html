@@ -16,122 +16,122 @@
            <script src="../../../../js/jquery.js"></script> 
            <script src="../../../../js/main.js"></script> 
            </head>
-<h1>二维坐标空间关系计算工具</h1>
+<h1>Công cụ tính toán quan hệ không gian tọa độ 2D</h1>
 
-<h2>功能</h2>
+<h2>Chức năng</h2>
 
-<p> “二维坐标空间关系计算工具”是在已知两个坐标系之间的旋转角度，利用4个点计算两个坐标空间之间的关系，每个坐标系对应两个点。其中旋转角度，是坐标空间1旋转到坐标空间2的角度，方向由x轴指向Y轴为正。</p>
+<p> “Công cụ tính toán quan hệ không gian tọa độ 2D” dùng để tính toán quan hệ giữa hai không gian tọa độ khi đã biết góc xoay giữa hai hệ tọa độ, sử dụng 4 điểm, mỗi hệ tọa độ tương ứng với hai điểm. Trong đó, góc xoay là góc xoay từ không gian tọa độ 1 sang không gian tọa độ 2, chiều dương là chiều từ trục x hướng về trục Y.</p>
 
-<h2>参数</h2>
+<h2>Tham số</h2>
 
 <table>
 <thead>
 <tr>
-<th>分类 </th>
-<th> 参数名称      </th>
-<th> 参数描述                                                                                </th>
+<th>Phân loại </th>
+<th> Tên tham số      </th>
+<th> Mô tả tham số                                                                                </th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td> 属性窗口      </td>
-<td> 坐标系旋转角度            </td>
-<td> 坐标空间1旋转到坐标空间2的角度，方向由x轴指向y轴为正方向。单位：度。 </td>
+<td> Cửa sổ thuộc tính      </td>
+<td> Góc xoay hệ tọa độ            </td>
+<td> Góc xoay từ không gian tọa độ 1 sang không gian tọa độ 2, chiều từ trục x hướng về trục y là chiều dương. Đơn vị: độ. </td>
 </tr>
 <tr>
-<td> 图像窗口      </td>
-<td> 无                        </td>
-<td> 无                                                           </td>
+<td> Cửa sổ ảnh      </td>
+<td> Không có                        </td>
+<td> Không có                                                           </td>
 </tr>
 <tr>
-<td> 数据链        </td>
-<td> 坐标空间1点集             </td>
-<td> 坐标空间1中两个点的坐标。                                    </td>
+<td> Liên kết dữ liệu        </td>
+<td> Tập điểm không gian tọa độ 1             </td>
+<td> Tọa độ của hai điểm trong không gian tọa độ 1.                                    </td>
 </tr>
 <tr>
 <td></td>
-<td> 坐标空间2点集 </td>
-<td> 坐标空间2中两个点的坐标。                                                               </td>
+<td> Tập điểm không gian tọa độ 2 </td>
+<td> Tọa độ của hai điểm trong không gian tọa độ 2.                                                               </td>
 </tr>
 <tr>
-<td> 高级界面      </td>
-<td> 无                        </td>
-<td> 无                                                           </td>
+<td> Giao diện nâng cao      </td>
+<td> Không có                        </td>
+<td> Không có                                                           </td>
 </tr>
 </tbody>
 </table>
 
 
-<h2>输出</h2>
+<h2>Đầu ra</h2>
 
 <table>
 <thead>
 <tr>
-<th>分类 </th>
-<th> 参数名称 </th>
-<th> 参数描述                                                                       </th>
+<th>Phân loại </th>
+<th> Tên tham số </th>
+<th> Mô tả tham số                                                                       </th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td> 监视窗口 </td>
+<td> Cửa sổ giám sát </td>
 <td> Matrix </td>
-<td> 坐标空间1到坐标空间2的转换矩阵。                             </td>
+<td> Ma trận chuyển đổi từ không gian tọa độ 1 sang không gian tọa độ 2.                             </td>
 </tr>
 <tr>
 <td></td>
-<td> 执行结果 </td>
-<td> 工具执行结果。                                                                 </td>
+<td> Kết quả thực thi </td>
+<td> Kết quả thực thi của công cụ.                                                                 </td>
 </tr>
 <tr>
 <td></td>
-<td> 执行时间 </td>
-<td> 工具执行时间。                                                                 </td>
+<td> Thời gian thực thi </td>
+<td> Thời gian thực thi của công cụ.                                                                 </td>
 </tr>
 <tr>
-<td> 图像窗口 </td>
-<td> 执行结果         </td>
-<td> 显示工具执行结果，执行成功显示“OK”，执行失败显示“NG”，同监视窗口的执行结果参数。 </td>
+<td> Cửa sổ ảnh </td>
+<td> Kết quả thực thi         </td>
+<td> Hiển thị kết quả thực thi của công cụ, thực thi thành công hiển thị “OK”, thực thi thất bại hiển thị “NG”, giống tham số kết quả thực thi trong cửa sổ giám sát. </td>
 </tr>
 <tr>
-<td> 数据链   </td>
-<td> 坐标空间转换关系 </td>
-<td> 坐标空间1到坐标空间2的转换矩阵，sc3Matrix类型。同监视窗口参数。 </td>
+<td> Liên kết dữ liệu   </td>
+<td> Quan hệ chuyển đổi không gian tọa độ </td>
+<td> Ma trận chuyển đổi từ không gian tọa độ 1 sang không gian tọa độ 2, kiểu sc3Matrix. Giống tham số trong cửa sổ giám sát. </td>
 </tr>
 </tbody>
 </table>
 
 
-<h2>详细说明</h2>
+<h2>Mô tả chi tiết</h2>
 
-<h3>坐标系旋转角度：</h3>
+<h3>Góc xoay hệ tọa độ:</h3>
 
-<p>坐标系旋转角度指的是从坐标空间1旋转到坐标空间2的角度，即坐标空间1旋转θ角度之后，坐标空间1的X轴和坐标空间2的Y轴平行且同向。</p>
+<p>Góc xoay hệ tọa độ là góc xoay từ không gian tọa độ 1 sang không gian tọa độ 2, tức là sau khi không gian tọa độ 1 xoay một góc θ, trục X của không gian tọa độ 1 song song và cùng chiều với trục Y của không gian tọa độ 2.</p>
 
 <p><img src="media/wps45.png" alt="img" /></p>
 
-<p><imgnote>图1 坐标系旋转角度示意图</imgnote></p>
+<p><imgnote>Hình 1 Sơ đồ minh họa góc xoay hệ tọa độ</imgnote></p>
 
-<h2>注意</h2>
+<h2>Lưu ý</h2>
 
 <ul>
-<li><p>“坐标空间1点集”、“坐标空间2点集”的输入可以由“二元数组生成工具”获得，“二元数组生成工具”的“数据类型”属性要选成<strong>sc2Vector</strong>。每个坐标点可以通过 “二维向量生成工具”来获得，之后作为“二元数组生成工具”的输入数据，组合成二元数组。</p></li>
-<li><p>二维坐标空间关系计算工具通常和“二维坐标空间转换工具”配合使用。“二维坐标空间转换工具”可以使用“二维坐标空间关系计算工具”的输出。</p></li>
+<li><p>Đầu vào “Tập điểm không gian tọa độ 1” và “Tập điểm không gian tọa độ 2” có thể lấy từ “Công cụ tạo mảng hai phần tử”, thuộc tính “Kiểu dữ liệu” của “Công cụ tạo mảng hai phần tử” cần chọn là <strong>sc2Vector</strong>. Mỗi điểm tọa độ có thể lấy từ “Công cụ tạo vector 2D”, sau đó dùng làm dữ liệu đầu vào cho “Công cụ tạo mảng hai phần tử” để kết hợp thành mảng hai phần tử.</p></li>
+<li><p>Công cụ tính toán quan hệ không gian tọa độ 2D thường được dùng kết hợp với “Công cụ chuyển đổi không gian tọa độ 2D”. “Công cụ chuyển đổi không gian tọa độ 2D” có thể sử dụng đầu ra của “Công cụ tính toán quan hệ không gian tọa độ 2D”.</p></li>
 </ul>
 
 
-<h2>示例工程</h2>
+<h2>Dự án mẫu</h2>
 
-<p>参见“\Samples\二维坐标空间转换.gvp”。</p>
+<p>Xem “\Samples\二维坐标空间转换.gvp”.</p>
 
-<p>工程说明:</p>
+<p>Mô tả dự án:</p>
 
-<p>  该工程是用靶标坐标系和图像坐标之间的转换关系做测试，如图2所示。靶标坐标系作为坐标空间1，图像坐标系作为坐标空间2；坐标空间1，即靶标坐标系到坐标空间2即图像坐标系的旋转角度为-6.6813度，因为两个坐标系的都是X向右，Y向下。这两个坐标系中点坐标可以通过，VisionWare的例程CalibrateDemo6.exe获得，如图3所示。坐标空间1点集用的是341角点的靶标坐标和345角点的靶标坐标，坐标空间2点集用的是341角点的图像坐标和345角点的图像坐标。350角点的靶标坐标和图像坐标用来作验证。</p>
+<p>  Dự án này dùng quan hệ chuyển đổi giữa hệ tọa độ tấm chuẩn và tọa độ ảnh để kiểm tra, như minh họa trong Hình 2. Hệ tọa độ tấm chuẩn được dùng làm không gian tọa độ 1, hệ tọa độ ảnh được dùng làm không gian tọa độ 2; góc xoay từ không gian tọa độ 1, tức hệ tọa độ tấm chuẩn, sang không gian tọa độ 2, tức hệ tọa độ ảnh, là -6.6813 độ, vì cả hai hệ tọa độ đều có X hướng sang phải, Y hướng xuống dưới. Tọa độ điểm trong hai hệ tọa độ này có thể lấy được thông qua chương trình mẫu CalibrateDemo6.exe của VisionWare, như minh họa trong Hình 3. Tập điểm không gian tọa độ 1 sử dụng tọa độ tấm chuẩn của điểm góc 341 và điểm góc 345, tập điểm không gian tọa độ 2 sử dụng tọa độ ảnh của điểm góc 341 và điểm góc 345. Tọa độ tấm chuẩn và tọa độ ảnh của điểm góc 350 được dùng để xác minh.</p>
 
 <p><img src="media/wps48.jpg" alt="img" /></p>
 
-<p><imgnote>图2 靶标图像</imgnote></p>
+<p><imgnote>Hình 2 Ảnh tấm chuẩn</imgnote></p>
 
 <p><img src="media/wps49.jpg" alt="img" /></p>
 
-<p><imgnote>图3 CalibrateDemo6示意图</imgnote></p>
+<p><imgnote>Hình 3 Sơ đồ minh họa CalibrateDemo6</imgnote></p>

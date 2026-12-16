@@ -16,196 +16,195 @@
            <script src="../../../../js/jquery.js"></script> 
            <script src="../../../../js/main.js"></script> 
            </head>
-<h1>点选标定管理</h1>
+<h1>Quản lý hiệu chuẩn chọn điểm</h1>
 
-<h2>1. 功能概述</h2>
+<h2>1. Tổng quan chức năng</h2>
 
-<p>工程/解决方案中使用的点选标定结果，通过功能区-设置面板里面的“点选标定管理”进行管理。</p>
+<p>Kết quả hiệu chuẩn chọn điểm được sử dụng trong dự án/giải pháp được quản lý thông qua mục “Quản lý hiệu chuẩn chọn điểm” trong bảng Thiết lập của vùng chức năng.</p>
 
-<p>如图所示为点选标定管理窗口，显示当前解决方案中的点选标定加载的文件信息。窗口菜单栏分为<strong>文件、工具和视图</strong>，文件包含STL和点云文件的<u>加载</u>及标定结果的<u>导出</u>功能；工具包含<u>点对选取、对齐、标定验证</u>和<u>重新标定</u>功能；视图主要是对<u>场景中的选点、对齐后的点云以及所有场景中的元素</u>进行删除的功能。</p>
+<p>Như hình minh họa là cửa sổ quản lý hiệu chuẩn chọn điểm, hiển thị thông tin các tệp đã được tải vào hiệu chuẩn chọn điểm trong giải pháp hiện tại. Thanh menu của cửa sổ gồm <strong>Tệp, Công cụ và Xem</strong>; Tệp gồm chức năng <u>tải</u> tệp STL và tệp đám mây điểm cũng như <u>xuất</u> kết quả hiệu chuẩn; Công cụ gồm các chức năng <u>chọn cặp điểm, căn chỉnh, xác minh hiệu chuẩn</u> và <u>hiệu chuẩn lại</u>; Xem chủ yếu là chức năng xóa <u>các điểm đã chọn trong cảnh, đám mây điểm sau căn chỉnh và tất cả các phần tử trong cảnh</u>.</p>
 
 <p><img src="media/%E7%82%B9%E9%80%89%E6%A0%87%E5%AE%9A%E7%AE%A1%E7%90%861_1.png" alt="" /></p>
 
-<h2>2. 使用向导</h2>
+<h2>2. Hướng dẫn sử dụng</h2>
 
-<h3>1）加载STL</h3>
+<h3>1) Tải STL</h3>
 
-<p>选择“文件-加载STL”，弹出加载STL对话框，在对话框中可以设置路径、网格颜色、显示模式等信息。</p>
+<p>Chọn “Tệp - Tải STL”, hộp thoại Tải STL sẽ hiện ra, trong hộp thoại có thể thiết lập các thông tin như đường dẫn, màu lưới, chế độ hiển thị.</p>
 
 <p><img src="media/%E5%8A%A0%E8%BD%BDSTL2_1.png" alt="" /></p>
 
 <ul>
-<li>路径：模型文件所在本地的路径，目前支持格式为 “stl” 的模型文件</li>
-<li>网格颜色：显示的颜色，分别在R、G、B三个通道进行颜色的设置</li>
-<li>显示模式：分为曲面模式、线框模式和点云模式；<strong>曲面是面片的形式，线框只有线条，点云模式只有顶点</strong></li>
+<li>Đường dẫn: đường dẫn cục bộ chứa tệp mô hình, hiện tại hỗ trợ tệp mô hình định dạng “stl”</li>
+<li>Màu lưới: màu hiển thị, được thiết lập lần lượt trên ba kênh R, G, B</li>
+<li>Chế độ hiển thị: gồm chế độ bề mặt, chế độ khung dây và chế độ đám mây điểm; <strong>bề mặt hiển thị dưới dạng các mặt lưới, khung dây chỉ có các đường, chế độ đám mây điểm chỉ có các đỉnh</strong></li>
 </ul>
 
 
-<h3>2）加载点云</h3>
+<h3>2) Tải đám mây điểm</h3>
 
-<p>选择“文件-加载点云”，弹出加载点云对话框，在对话框中可以设置路径、网格颜色、点云尺寸等信息。</p>
+<p>Chọn “Tệp - Tải đám mây điểm”, hộp thoại Tải đám mây điểm sẽ hiện ra, trong hộp thoại có thể thiết lập các thông tin như đường dẫn, màu lưới, kích thước đám mây điểm.</p>
 
 <p><img src="media/%E5%8A%A0%E8%BD%BD%E7%82%B9%E4%BA%912_2.png" alt="" /></p>
 
 <ul>
-<li>路径：模型文件所在本地的路径，目前支持格式为 “ply”或“txt” 的点云文件</li>
-<li>网格颜色：显示的颜色，分别在R、G、B三个通道进行颜色的设置</li>
-<li>点云尺寸：显示点云的点的大小，取值范围[1, 50]</li>
+<li>Đường dẫn: đường dẫn cục bộ chứa tệp mô hình, hiện tại hỗ trợ tệp đám mây điểm định dạng “ply” hoặc “txt”</li>
+<li>Màu lưới: màu hiển thị, được thiết lập lần lượt trên ba kênh R, G, B</li>
+<li>Kích thước đám mây điểm: kích thước hiển thị của các điểm trong đám mây điểm, phạm vi giá trị [1, 50]</li>
 </ul>
 
 
-<p><strong>【备注】</strong>目前最多支持加载16张点云</p>
+<p><strong>[Ghi chú]</strong>Hiện tại hỗ trợ tải tối đa 16 đám mây điểm</p>
 
-<h3>3）点对选取</h3>
+<h3>3) Chọn cặp điểm</h3>
 
-<p>选择“工具-点对”，可以分别在模型和点云上取点，当选点有误可以进行撤销（目前<strong>仅支持删除最后一次选点功</strong>能）。</p>
+<p>Chọn “Công cụ - Cặp điểm”, có thể lấy điểm lần lượt trên mô hình và đám mây điểm; khi chọn điểm sai có thể hoàn tác (hiện tại <strong>chỉ hỗ trợ chức năng xóa lần chọn điểm cuối</strong> cùng).</p>
 
 <p><img src="media/%E7%82%B9%E5%AF%B9%E9%80%89%E5%8F%962_3.png" alt="" /></p>
 
 <ul>
-<li>名称：代表当前选中的点云，比如加载了4个点云，只有第2个点云选中，则为点对2</li>
-<li>方式：目前只支持N点对齐，就是多点对齐的模式</li>
-<li>点选：点击点选按钮，可以在模型和点云上进行选点；点云上的点可以显示数字，即目前的点个数</li>
-<li>取消：点击取消按钮，回到文件列表界面并取消选点模式</li>
-<li>确定：点击确定按钮，完成选点并开始执行预对齐</li>
-<li>撤销：点击撤销按钮，删除最后一次选点</li>
+<li>Tên: đại diện cho đám mây điểm đang được chọn, ví dụ đã tải 4 đám mây điểm và chỉ chọn đám mây điểm thứ 2 thì tên là Cặp điểm 2</li>
+<li>Phương thức: hiện tại chỉ hỗ trợ căn chỉnh N điểm, tức chế độ căn chỉnh nhiều điểm</li>
+<li>Chọn điểm: nhấn nút Chọn điểm để chọn điểm trên mô hình và đám mây điểm; các điểm trên đám mây điểm có thể hiển thị số thứ tự, tức số lượng điểm hiện tại</li>
+<li>Hủy: nhấn nút Hủy để quay lại giao diện danh sách tệp và hủy chế độ chọn điểm</li>
+<li>Xác nhận: nhấn nút Xác nhận để hoàn tất chọn điểm và bắt đầu thực hiện căn chỉnh sơ bộ</li>
+<li>Hoàn tác: nhấn nút Hoàn tác để xóa lần chọn điểm cuối cùng</li>
 </ul>
 
 
-<p><strong>【备注】</strong></p>
+<p><strong>[Ghi chú]</strong></p>
 
 <ul>
-<li><p>在点选之前先把两个窗口的视图尽量旋转到合适位置，（即两边窗口的图像都能选中相同位置的三个点以上）
-然后点击“点选”</p></li>
-<li><p>当选择点对功能，才会有确定和取消按钮</p></li>
-<li>选点：在模型上选了一个点，必须要在点云上也选一个点，最少各选四个点以上</li>
+<li><p>Trước khi chọn điểm, hãy xoay góc nhìn của hai cửa sổ đến vị trí phù hợp nhất có thể (tức là ảnh ở cả hai cửa sổ đều có thể chọn được từ ba điểm trở lên tại cùng vị trí),
+sau đó nhấn “Chọn điểm”</p></li>
+<li><p>Chỉ khi chọn chức năng Cặp điểm mới xuất hiện nút Xác nhận và Hủy</p></li>
+<li>Chọn điểm: khi chọn một điểm trên mô hình thì bắt buộc phải chọn một điểm trên đám mây điểm, tối thiểu mỗi bên chọn từ bốn điểm trở lên</li>
 </ul>
 
 
-<h3>4）对齐</h3>
+<h3>4) Căn chỉnh</h3>
 
-<p>点击确定按钮，选点完毕并将模型和点云的点对建立关系，并将点云根据变换矩阵转换到模型上。</p>
+<p>Nhấn nút Xác nhận để hoàn tất chọn điểm, thiết lập quan hệ giữa các cặp điểm của mô hình và đám mây điểm, đồng thời chuyển đổi đám mây điểm lên mô hình theo ma trận biến đổi.</p>
 
 <p><img src="media/%E9%A2%84%E5%AF%B9%E9%BD%902_4.png" alt="" /></p>
 
-<p>在最佳拟合对齐界面设置采样比率、最大迭代次数、无约束和世界坐标系及锁定移动和旋转，点击开始按钮执行精对齐，并将点云根据变换矩阵转换到模型上；点击关闭，退出最佳拟合对齐界面。</p>
+<p>Trong giao diện căn chỉnh khớp tốt nhất, thiết lập tỷ lệ lấy mẫu, số lần lặp tối đa, không ràng buộc hoặc hệ tọa độ thế giới, cũng như khóa tịnh tiến và xoay; nhấn nút Bắt đầu để thực hiện căn chỉnh tinh và chuyển đổi đám mây điểm lên mô hình theo ma trận biến đổi; nhấn Đóng để thoát giao diện căn chỉnh khớp tốt nhất.</p>
 
 <p><img src="media/%E6%9C%80%E4%BD%B3%E6%8B%9F%E5%90%88%E5%AF%B9%E9%BD%902_5.png" alt="" /></p>
 
 <ul>
-<li>采样比率：默认0.8，可设置范围（0.00001~1），根据项目需求设置，若对效率要求高则可设置采样率较低；</li>
-<li>最大迭代次数：拟合迭代最大次数，默认10次，根据项目需求设置，建议采样率比较小时，最大重复次数设置大一些；</li>
-<li>约束条件：可以选择无约束或世界坐标系，根据需求设置是否约束；</li>
-<li>锁定移动：锁定移动则对齐过程不会在锁定方向平移；</li>
-<li>锁定旋转：锁定旋转则对齐过程不会在锁定方向旋转；</li>
-<li>标定结果：分为标定矩阵和收敛值（<strong>即最小均方误差RMS，值越小越好，一般0.000010左右最佳</strong>）</li>
-<li>开始：点击开始按钮，开始执行最佳拟合对齐</li>
-<li>关闭：点击关闭按钮，回到文件列表界面</li>
+<li>Tỷ lệ lấy mẫu: mặc định 0.8, phạm vi thiết lập (0.00001~1), thiết lập theo yêu cầu dự án; nếu yêu cầu cao về hiệu suất có thể đặt tỷ lệ lấy mẫu thấp hơn;</li>
+<li>Số lần lặp tối đa: số lần lặp khớp tối đa, mặc định 10 lần, thiết lập theo yêu cầu dự án; khi tỷ lệ lấy mẫu nhỏ, khuyến nghị đặt số lần lặp tối đa lớn hơn;</li>
+<li>Điều kiện ràng buộc: có thể chọn không ràng buộc hoặc hệ tọa độ thế giới, thiết lập có ràng buộc hay không theo nhu cầu;</li>
+<li>Khóa tịnh tiến: khi khóa tịnh tiến, quá trình căn chỉnh sẽ không tịnh tiến theo hướng bị khóa;</li>
+<li>Khóa xoay: khi khóa xoay, quá trình căn chỉnh sẽ không xoay theo hướng bị khóa;</li>
+<li>Kết quả hiệu chuẩn: gồm ma trận hiệu chuẩn và giá trị hội tụ (<strong>tức sai số bình phương trung bình nhỏ nhất RMS, giá trị càng nhỏ càng tốt, thường khoảng 0.000010 là tốt nhất</strong>)</li>
+<li>Bắt đầu: nhấn nút Bắt đầu để bắt đầu thực hiện căn chỉnh khớp tốt nhất</li>
+<li>Đóng: nhấn nút Đóng để quay lại giao diện danh sách tệp</li>
 </ul>
 
 
-<h3>5）导出当前点云标定矩阵</h3>
+<h3>5) Xuất ma trận hiệu chuẩn của đám mây điểm hiện tại</h3>
 
-<p>最佳拟合对齐成功后，回到初始界面并导出结果矩阵。</p>
+<p>Sau khi căn chỉnh khớp tốt nhất thành công, quay lại giao diện ban đầu và xuất ma trận kết quả.</p>
 
 <p><img src="media/%E5%AF%BC%E5%87%BA%E5%BD%93%E5%89%8D%E7%82%B9%E4%BA%91%E5%AF%B9%E5%BA%94%E7%9F%A9%E9%98%B52_6.png" alt="" /></p>
 
-<p><strong>（※：其他点云标定的操作方法一样）</strong></p>
+<p><strong>(※: Thao tác hiệu chuẩn các đám mây điểm khác thực hiện tương tự)</strong></p>
 
-<h3>6）标定验证</h3>
+<h3>6) Xác minh hiệu chuẩn</h3>
 
-<p>数据标定完之后，可以测量一下看看对齐效果，选择“工具-标定验证”，可以对标定结果进行验证，对应点云导入标定文件。</p>
+<p>Sau khi hiệu chuẩn dữ liệu xong, có thể đo kiểm để xem hiệu quả căn chỉnh; chọn “Công cụ - Xác minh hiệu chuẩn” để xác minh kết quả hiệu chuẩn, nhập tệp hiệu chuẩn cho đám mây điểm tương ứng.</p>
 
 <p><img src="media/%E6%A0%87%E5%AE%9A%E9%AA%8C%E8%AF%812_7.png" alt="" /></p>
 
-<p><strong>（※：其他点云标定验证的操作方法一样）</strong></p>
+<p><strong>(※: Thao tác xác minh hiệu chuẩn các đám mây điểm khác thực hiện tương tự)</strong></p>
 
-<h3>7）重新标定</h3>
+<h3>7) Hiệu chuẩn lại</h3>
 
-<p>当标定效果满足不了要求，可以选择“工具-重新标定”，重新开始标定。</p>
+<p>Khi hiệu quả hiệu chuẩn không đáp ứng yêu cầu, có thể chọn “Công cụ - Hiệu chuẩn lại” để bắt đầu hiệu chuẩn lại từ đầu.</p>
 
-<h3>8）导出标定结果</h3>
+<h3>8) Xuất kết quả hiệu chuẩn</h3>
 
-<p>当所有点云文件标定成功，可以导出标定结果（即<strong>输出结果</strong>），可直接作为点云变换和点云拼接的外部输入矩阵。</p>
+<p>Khi tất cả các tệp đám mây điểm đã hiệu chuẩn thành công, có thể xuất kết quả hiệu chuẩn (tức <strong>kết quả đầu ra</strong>), kết quả này có thể dùng trực tiếp làm ma trận đầu vào bên ngoài cho biến đổi đám mây điểm và ghép nối đám mây điểm.</p>
 
 <p><img src="media/%E5%AF%BC%E5%87%BA%E7%BB%93%E6%9E%9C2_8.png" alt="" /></p>
 
-<h3>9）视图说明</h3>
+<h3>9) Mô tả menu Xem</h3>
 
-<p>当希望批量删除点云或模型中的选点，选择“视图-场景元素删除”；当希望批量删除对齐后的点云，选择“视图-对齐点云删除”；当希望删除视图中所有内容，选择“所有元素删除”；</p>
+<p>Khi muốn xóa hàng loạt các điểm đã chọn trên đám mây điểm hoặc mô hình, chọn “Xem - Xóa phần tử cảnh”; khi muốn xóa hàng loạt các đám mây điểm sau căn chỉnh, chọn “Xem - Xóa đám mây điểm đã căn chỉnh”; khi muốn xóa toàn bộ nội dung trong khung xem, chọn “Xóa tất cả phần tử”;</p>
 
 <p><img src="media/%E8%A7%86%E5%9B%BE2_9.png" alt="" /></p>
 
-<h2>3.错误消息及处理办法</h2>
+<h2>3.Thông báo lỗi và cách xử lý</h2>
 
 <table>
 <thead>
 <tr>
-<th> 错误消息                                            </th>
-<th> 原因和处理办法                             </th>
+<th> Thông báo lỗi                                            </th>
+<th> Nguyên nhân và cách xử lý                             </th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td> 内存错误                                            </td>
-<td> 一般是电脑内存不足导致                     </td>
+<td> Lỗi bộ nhớ                                            </td>
+<td> Thường do máy tính không đủ bộ nhớ                     </td>
 </tr>
 <tr>
-<td> 内部错误                                            </td>
-<td> 一般是其他未知问题导致，比如系统环境问题   </td>
+<td> Lỗi nội bộ                                            </td>
+<td> Thường do các vấn đề chưa xác định khác, ví dụ vấn đề môi trường hệ thống   </td>
 </tr>
 <tr>
-<td> 两个特征点集的点数不相等                            </td>
-<td> 保证模型上的选点和点云上的选点保持一致     </td>
+<td> Số điểm của hai tập điểm đặc trưng không bằng nhau                            </td>
+<td> Đảm bảo các điểm chọn trên mô hình và trên đám mây điểm nhất quán với nhau     </td>
 </tr>
 <tr>
-<td> 特征点不足                                          </td>
-<td> 选点对个数需要大于4                        </td>
+<td> Không đủ điểm đặc trưng                                          </td>
+<td> Số cặp điểm được chọn cần lớn hơn 4                        </td>
 </tr>
 <tr>
-<td> 特征点共面                                          </td>
-<td> 一般是特征点的选取有误，特征点处于共面状态 </td>
+<td> Các điểm đặc trưng đồng phẳng                                          </td>
+<td> Thường do chọn điểm đặc trưng sai, các điểm đặc trưng nằm trên cùng một mặt phẳng </td>
 </tr>
 <tr>
-<td> 外参求解方法错误                                    </td>
-<td> 一般是标定算法的求解有误                   </td>
+<td> Phương pháp giải tham số ngoại sai                                    </td>
+<td> Thường do việc giải thuật toán hiệu chuẩn bị sai                   </td>
 </tr>
 <tr>
-<td> 旋转角度获取错误                                    </td>
-<td> 旋转角度结果有误                           </td>
+<td> Lỗi lấy góc xoay                                    </td>
+<td> Kết quả góc xoay bị sai                           </td>
 </tr>
 <tr>
-<td> 标定距离阈值设置错误：阈值过小，致使标定点对数不足4 </td>
-<td> 一般是标定阈值的设置有误                   </td>
+<td> Thiết lập ngưỡng khoảng cách hiệu chuẩn sai: ngưỡng quá nhỏ khiến số cặp điểm hiệu chuẩn ít hơn 4 </td>
+<td> Thường do thiết lập ngưỡng hiệu chuẩn sai                   </td>
 </tr>
 <tr>
-<td> 所有姿态锁定                                        </td>
-<td> 一般是约束条件设置有误                     </td>
+<td> Tất cả tư thế đều bị khóa                                        </td>
+<td> Thường do thiết lập điều kiện ràng buộc sai                     </td>
 </tr>
 <tr>
-<td> 无效KD-Tree数据                                     </td>
-<td> 一般和点云文件有关                         </td>
+<td> Dữ liệu KD-Tree không hợp lệ                                     </td>
+<td> Thường liên quan đến tệp đám mây điểm                         </td>
 </tr>
 <tr>
-<td> 符合阈值的最小距离点对不足                          </td>
-<td> 阈值设置有误，重新设置阈值                 </td>
+<td> Không đủ cặp điểm có khoảng cách nhỏ nhất thỏa mãn ngưỡng                          </td>
+<td> Thiết lập ngưỡng sai, cần thiết lập lại ngưỡng                 </td>
 </tr>
 <tr>
-<td> 输入数据采样后数量不足                              </td>
-<td> 一般需要重新设置采样比率                   </td>
+<td> Số lượng dữ liệu đầu vào sau lấy mẫu không đủ                              </td>
+<td> Thường cần thiết lập lại tỷ lệ lấy mẫu                   </td>
 </tr>
 <tr>
-<td> 法向量数量与点云不一致                              </td>
-<td> 一般是法向量和点云不匹配                   </td>
+<td> Số lượng vector pháp tuyến không khớp với đám mây điểm                              </td>
+<td> Thường do vector pháp tuyến và đám mây điểm không tương thích                   </td>
 </tr>
 <tr>
-<td> 索引数量与点云不一致                                </td>
-<td> 一般是索引和点云不匹配                     </td>
+<td> Số lượng chỉ số không khớp với đám mây điểm                                </td>
+<td> Thường do chỉ số và đám mây điểm không tương thích                     </td>
 </tr>
 <tr>
-<td> 未训练                                              </td>
-<td> 需要进行训练                               </td>
+<td> Chưa huấn luyện                                              </td>
+<td> Cần thực hiện huấn luyện                               </td>
 </tr>
 </tbody>
 </table>
-
