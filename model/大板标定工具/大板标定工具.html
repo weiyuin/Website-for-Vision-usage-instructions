@@ -1,0 +1,276 @@
+<head> 
+           <meta charset="utf-8"> 
+           <link rel="stylesheet" href="../../css/main.css" /> 
+           <script src="../../js/jquery.js"></script> 
+           <script src="../../js/main.js"></script> 
+           </head> 
+           <head> 
+           <meta charset="utf-8"> 
+           <link rel="stylesheet" href="../../../css/main.css" /> 
+           <script src="../../../js/jquery.js"></script> 
+           <script src="../../../js/main.js"></script> 
+           </head>  
+           <head>  
+           <meta charset="utf-8"> 
+           <link rel="stylesheet" href="../../../../css/main.css" /> 
+           <script src="../../../../js/jquery.js"></script> 
+           <script src="../../../../js/main.js"></script> 
+           </head>
+<h1>大板标定工具</h1>
+
+<h2>1. 功能概述</h2>
+
+<p>在多穴位取料的场景中，现场暂时没有一个标准的取料标定流程，最常见的是按照单穴位的方式进行关联标定，然后再对每个穴位进行单独的补偿。本工具能够将模组坐标系和机械手坐标系关联起来，实现较高精度的多穴位取料。</p>
+
+<h2>2. 应用场景</h2>
+
+<ul>
+<li><h4>单相机单穴位大视野单机构</h4>
+
+<p><img src="media/GcLargePlateCalibTool_2_1.png" alt="GcLargePlateCalibTool_2_1" /></p></li>
+</ul>
+
+
+<p>​</p>
+
+<ul>
+<li><h4>双相机单穴位大视野单机构</h4></li>
+</ul>
+
+
+<p><img src="media/GcLargePlateCalibTool_2_2.png" alt="GcLargePlateCalibTool_2_2" /></p>
+
+<ul>
+<li><h4>单相机多穴位小视野单机构</h4>
+
+<p><img src="media/GcLargePlateCalibTool_2_3.png" alt="GcLargePlateCalibTool_2_3" /></p></li>
+<li><h4>双相机多穴位小视野单机构</h4>
+
+<p><img src="media/GcLargePlateCalibTool_2_4.png" alt="GcLargePlateCalibTool_2_4" /></p></li>
+<li><h4>单相机多穴位小视野双机构</h4>
+
+<p><img src="media/GcLargePlateCalibTool_2_5.png" alt="GcLargePlateCalibTool_2_5" /></p></li>
+<li><h4>双相机多穴位小视野双机构</h4>
+
+<p><img src="media/GcLargePlateCalibTool_2_6.png" alt="GcLargePlateCalibTool_2_6" /></p></li>
+</ul>
+
+
+<h2>3. 原理说明</h2>
+
+<p>大板标定主要用于计算模组坐标系和机械手坐标系之间的转换关系，我们知道，要计算同一平面内的两个坐标系之间的转换关系，只要要找到这两个坐标系上共有的3个以上点，利用这些点在两个坐标系之间坐标值来计算两个坐标系之间的转换关系。而大板标定就是在帮助视觉系统找到这样的点及其分别在两个坐标系下的坐标值。</p>
+
+<p>  机构坐标值说明：机构坐标系均为相对值，以模组坐标系来说，只要模组上有一个定点P0，当X轴和Y轴电机在移动时，P0的移动量始终和电机的移动量相同，那我们就可以说模组坐标系读到的值表示P0的位置。基于此，我们做如下假设。</p>
+
+<p>1）模组坐标系坐标值始终表示CCD1视野中心的位置，即模组坐标系坐标值为（100，100）时，视野中心坐标为（100，100）；</p>
+
+<p>2）机械手坐标系坐标值始终表示末端执行机构（如夹爪的旋转中心）的位置，即机械手坐标系坐标值为（100，100）时，末端旋转中心的坐标值为（100，100）；</p>
+
+<p>3）以上假设贯穿于整个标定、对位（取料）过程，即模组坐标系坐标值始终表示相机视野中心位置，机械手坐标系坐标值始终表示末端旋转中心位置。</p>
+
+<p>以双相机多穴位小视野双机构场景为例，大板标定流程如下：</p>
+
+<p><img src="media/GcLargePlateCalibTool_3_1.png" alt="GcLargePlateCalibTool_3_1" /></p>
+
+<ol>
+<li><p>完成独立标定后，得到相机坐标系和平台坐标系之间的转换关系M2，利用M2我们可以将CCD2图像中任意一点转换到平台坐标系（原点在末端执行机构的旋转中心，方向向右向下）。</p></li>
+<li><p>完成平移标定后，得到相机坐标系和平台坐标系之间的转换关系M1，利用M1我们可以将CCD1图像中任意一点转换到平台坐标系（原点在CCD1视野中心，方向向右向下）。</p></li>
+<li><p>CCD2定位靶标上的Mark点P0，利用标定结果M2得到P0的平台坐标（x2, y2）。</p></li>
+<li><p>得到此时机械手的放料坐标（X2, Y2），根据前面的坐标系假设，此时P0在机械手坐标系下的坐标值为（X2 +x2, Y2 + y2）。</p></li>
+<li><p>待CCD2移动走，CCD1移动到穴位1拍照位，同样定位靶标上的Mark点，利用标定结果M1得到其平台坐标（x1,y1）。同时读取模组的坐标值（X1,Y1），根据前面的坐标系假设，此时P0在模组坐标系下的坐标值为（X1 +x1, Y1 + y1）。</p>
+
+<p>由上述动作流程，我们得到了一组两个坐标系之间的对应值：</p></li>
+</ol>
+
+
+<p><img src="media/GcLargePlateCalibTool_3_2.png" alt="GcLargePlateCalibTool_3_2" /></p>
+
+<p>令机械手反复执行上述动作，分别将靶标放到我们设置好的9个穴位内，然后就能得到9组这样的对应坐标。能够计算模组坐标系和机械手坐标系之间的转换关系T。</p>
+
+<h2>4. 使用向导</h2>
+
+<ul>
+<li><h4>添加工具，链接相关参数</h4></li>
+</ul>
+
+
+<p><img src="media/GcLargePlateCalibTool_4_1.png" alt="GcLargePlateCalibTool_4_1" /></p>
+
+<p>目标相机标定结果需要连接相机平移标定的结果，例如在取料场景中，链接的是拍料盘的相机对应的标定结果。辅助相机标定结果一般链接可完成12步独立标定的标定结果。目标相机关联Mark点集和辅助相机关联Mark点集是取放过程中收集的图像Mark点；目标相机关联拍照机构位置和辅助相机关联贴合机构位置是在取放过程中记录的机械坐标。</p>
+
+<p><img src="media/GcLargePlateCalibTool_4_3.png" alt="GcLargePlateCalibTool_4_3" /></p>
+
+<ul>
+<li><h4>设置工具属性参数</h4></li>
+</ul>
+
+
+<p><img src="media/GcLargePlateCalibTool_4_2.png" alt="GcLargePlateCalibTool_4_2" /></p>
+
+<p><strong><span id="jump5">标定模式</span></strong></p>
+
+<p> 共包含2种模式：普通模式和靶标模式。普通模式需要机构取放过程中记录目标相机和辅助相机Mark点，然后链接到工具执行计算。靶标模式是在机构取放过程中内部记录坐标，在执行到最后一步时进行计算，此过程可参考运动标定工具。</p>
+
+<p><strong><span id="jump5">多次取放靶标</span></strong></p>
+
+<p>标定模式为靶标模式时显示该参数，多点取放，要求目标图像点数组、对象图像点数组、拍照位数组、取料位数组、取料位索引数组大小相等；单点取放，要求目标图像点数组、对象图像点数组大小相等，而拍照位数组、取料位数组、取料位索引数组大小为1即可。</p>
+
+<p><strong>穴位数量</strong></p>
+
+<p>范围为[4,20]</p>
+
+<h2>5. 常见问题</h2>
+
+<table>
+<thead>
+<tr>
+<th> 现象描述     </th>
+<th> 解决方法                                                     </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> 标定结果异常 </td>
+<td> 进入属性界面，利用上一步/下一步按钮，查看每一步标定结果是否存在Mark定位异常，当存在定位异常时，用户可以针对当前位置进行专门的调整 </td>
+</tr>
+</tbody>
+</table>
+
+
+<h2>6. 参数说明</h2>
+
+<h4>输入参数（参数链）</h4>
+
+<table>
+<thead>
+<tr>
+<th> 参数名称                 </th>
+<th> 参数说明                                                  </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> 输入图像                 </td>
+<td> 靶标模式下每一步采集的图像                                </td>
+</tr>
+<tr>
+<td> 当前穴位索引             </td>
+<td> 当前穴位索引                                              </td>
+</tr>
+<tr>
+<td> 目标相机标定结果         </td>
+<td> 用于采集目标图像的CCD标定结果，对应前文的CCD2平移标定结果 </td>
+</tr>
+<tr>
+<td> 辅助相机标定结果         </td>
+<td> 用于采集对象图像的CCD标定结果，对应前文的CCD1独立标定结果 </td>
+</tr>
+<tr>
+<td> 目标相机关联Mark点集     </td>
+<td> 收集取放过程中目标相机定位的Mark图像坐标                  </td>
+</tr>
+<tr>
+<td> 辅助相机关联Mark点集     </td>
+<td> 收集取放过程中对象相机定位的Mark图像坐标                  </td>
+</tr>
+<tr>
+<td> 目标相机关联拍照机构位置 </td>
+<td> 收集取放过程中目标相机的拍照位置                          </td>
+</tr>
+<tr>
+<td> 辅助相机关联贴合机构位置 </td>
+<td> 收集取放过程中执行机构的取料/放料位置                     </td>
+</tr>
+<tr>
+<td> 关联时穴位索引           </td>
+<td> 关联时穴位索引                                            </td>
+</tr>
+</tbody>
+</table>
+
+
+<h4>输入参数（属性栏）</h4>
+
+<table>
+<thead>
+<tr>
+<th> 参数名称     </th>
+<th> 参数说明                                                     </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> 标定模式     </td>
+<td> 普通模式和靶标模式，具体参见上一章节                         </td>
+</tr>
+<tr>
+<td> 多次取放靶标 </td>
+<td> 此参数仅针对靶标模式，当用户选择否时，上述普通模式下的取放过程只需要进行一次。 </td>
+</tr>
+<tr>
+<td> 穴位数量     </td>
+<td> 此参数仅针对靶标模式，范围为[4, 1000]。即当使用靶标模式时，需要设置相机目标相机的穴位数量，以便大板标定工具在收集的数据满足要求时进行结果计算。 </td>
+</tr>
+</tbody>
+</table>
+
+
+<h4>输出参数（监视窗口）</h4>
+
+<table>
+<thead>
+<tr>
+<th> 参数名称     </th>
+<th> 参数说明                         </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> 输入图像     </td>
+<td> 相机采集或图像文件加载的灰度图像 </td>
+</tr>
+<tr>
+<td> 大板标定结果 </td>
+<td> 机械手与模组的转换关系           </td>
+</tr>
+<tr>
+<td> 靶标标定结果 </td>
+<td> 目标相机和全局靶标的转换关系     </td>
+</tr>
+<tr>
+<td> 执行结果     </td>
+<td> 工具的执行结果                   </td>
+</tr>
+<tr>
+<td> 执行时间     </td>
+<td> 工具的执行时间                   </td>
+</tr>
+</tbody>
+</table>
+
+
+<h4>输出参数（参数链）</h4>
+
+<table>
+<thead>
+<tr>
+<th> 参数名称     </th>
+<th> 参数说明                                                     </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> 大板标定结果 </td>
+<td> 计算坐标A和坐标系B之间的转换关系，可以和“大板计算工具”配合使用。 </td>
+</tr>
+<tr>
+<td> 靶标标定结果 </td>
+<td> 目标相机和全局靶标的转换关系                                 </td>
+</tr>
+</tbody>
+</table>
+
+
+<h2>7. 示例工程</h2>
+
+<p>参见“\Samples\大板标定工具.gvp” 。</p>
