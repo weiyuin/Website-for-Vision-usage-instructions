@@ -1,0 +1,144 @@
+<head> 
+           <meta charset="utf-8"> 
+           <link rel="stylesheet" href="../../css/main.css" /> 
+           <script src="../../js/jquery.js"></script> 
+           <script src="../../js/main.js"></script> 
+           </head> 
+           <head> 
+           <meta charset="utf-8"> 
+           <link rel="stylesheet" href="../../../css/main.css" /> 
+           <script src="../../../js/jquery.js"></script> 
+           <script src="../../../js/main.js"></script> 
+           </head>  
+           <head>  
+           <meta charset="utf-8"> 
+           <link rel="stylesheet" href="../../../../css/main.css" /> 
+           <script src="../../../../js/jquery.js"></script> 
+           <script src="../../../../js/main.js"></script> 
+           </head>
+<h1>多相机标定坐标统一工具</h1>
+
+<h2>1. 功能概述</h2>
+
+<p>将多个相机的标定结果统一到同一个坐标系下，从而实现高精度的对位计算。</p>
+
+<h2>2. 应用场景</h2>
+
+<p> 在“大件”贴装应用场景中，一个产品往往需要多个相机同时拍摄，每个相机各自定位视野内的Mark点，并将其转换到平台坐标系下，从而使多相机采集的图像作为一个整体参与对位计算。在常规的标定过程中，每个相机各自和执行机构做独立标定以建立转换关系，但是由于标定过程中存在误差（视觉定位、机构走位等），导致这些相机建立的转换关系并不能完全映射到同一个坐标系下，所以会造成对位过程中的误差。</p>
+
+<h2>3. 原理说明</h2>
+
+<p>在进行多相机关系计算时，本质上是令不同相机转换到平台坐标时，在同一个坐标系下进行。而由于不同相机在空间上的安装方式千差万别，所以仅仅依靠常规的标定过程和数据，无法建立多相机之间的转换关系。基于此，利用高精靶标第三方坐标系来进行结果统一。</p>
+
+<p>已知CCD1的和平台坐标系之间的转换关系为M<sub>c</sub> ，CCD1和靶标坐标系的转换关系为M<sub>b</sub>，则可以得到靶标坐标系和平台坐标系的转关关系M<sub>bc</sub> ，如公式（3-1）所示。</p>
+
+<p><img src="media/GcCalibCoordUniformTool_3_1.png" alt="GcCalibCoordUniformTool_3_1" /></p>
+
+<p>简单理解的话，就是先利用CCD1到平台坐标系以及其到靶标坐标系的转换关系，可以得到N组靶标坐标点以及对应的平台坐标点，从而可以利用CCD1求得靶标坐标系到平台坐标系的转换关系M<sub>b</sub>M<sub>c</sub>1。同理，也可以利用CCD2计算靶标坐标系和平台坐标系的转换关系 M<sub>b</sub>M<sub>c</sub>2。</p>
+
+<p>以M<sub>b</sub>M<sub>c</sub>参数作为优化目标，首先计算CCD1相机下初始标定Mark点的平台坐标P<sub>01</sub> 以及CCD2相机下初始标定P<sub>02</sub>，并将P<sub>01</sub>和P<sub>02</sub>更新回独立标定结果中。利用独立标定结果计算其余Mark点平台坐标；根据标定过程中旋转角计算其余Mark点平台坐标；反复迭代M<sub>b</sub>M<sub>c</sub>，直到两种方式计算的差值平方和最小，得到最终的标定结果。</p>
+
+<h2>4. 使用向导</h2>
+
+<ul>
+<li><h4>添加工具，链接相关参数</h4></li>
+</ul>
+
+
+<p><img src="media/GcCalibCoordUniformTool_4_1.png" alt="GcCalibCoordUniformTool_4_1.png" /></p>
+
+<p>本工具主要针对五点标定工具。旋转图像坐标数组链接的是多个独立标定旋转点的坐标，交互运动步长为五点标定运动步长。标定结果数组需要连接五点标定的结果，靶标图像坐标数组和靶标绝对坐标数组连接的是每个独立标定结果在靶标标定下的图像坐标和全局靶标坐标。</p>
+
+<h2>5. 常见问题</h2>
+
+<h2>6. 参数说明</h2>
+
+<h4>输入参数（参数链）</h4>
+
+<table>
+<thead>
+<tr>
+<th> 参数名称         </th>
+<th> 参数说明                 </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> 旋转图像坐标数组 </td>
+<td> 多个相机图像旋转坐标数组 </td>
+</tr>
+<tr>
+<td> 标定交互运动步长 </td>
+<td> 标定运动步长             </td>
+</tr>
+<tr>
+<td> 输入标定结果数组 </td>
+<td> 多个相机的标定结果       </td>
+</tr>
+<tr>
+<td> 靶标图像坐标数组 </td>
+<td> 多个相机靶标图像坐标数组 </td>
+</tr>
+<tr>
+<td> 靶标绝对坐标数组 </td>
+<td> 多个相机的靶标坐标数组   </td>
+</tr>
+</tbody>
+</table>
+
+
+<h4>输出参数（监视窗口）</h4>
+
+<table>
+<thead>
+<tr>
+<th> 参数名称     </th>
+<th> 参数说明                         </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> 标定结果数组 </td>
+<td> 靶标坐标系和平台坐标系的转换关系 </td>
+</tr>
+<tr>
+<td> 旋转误差数组 </td>
+<td> 多个相机下的旋转误差             </td>
+</tr>
+<tr>
+<td> 执行结果     </td>
+<td> 工具的执行结果                   </td>
+</tr>
+<tr>
+<td> 执行时间     </td>
+<td> 工具的执行时间                   </td>
+</tr>
+</tbody>
+</table>
+
+
+<h4>输出参数（参数链）</h4>
+
+<table>
+<thead>
+<tr>
+<th> 参数名称     </th>
+<th> 参数说明                         </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td> 标定结果数组 </td>
+<td> 靶标坐标系和平台坐标系的转换关系 </td>
+</tr>
+<tr>
+<td> 旋转误差数组 </td>
+<td> 多个相机下的旋转误差             </td>
+</tr>
+</tbody>
+</table>
+
+
+<h2>7. 示例工程</h2>
+
+<p>参见“\Samples\多相机标定坐标系统一工具.gvp” 。</p>
